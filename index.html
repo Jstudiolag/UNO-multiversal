@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UNO-multiversal v3.1</title>
+    <title>UNO-multiversal v3.6</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
         /* =====================================================================
-           1. CORE THEME, TYPOGRAPHY & V3.1 TOKENS
+           1. CORE THEME, TYPOGRAPHY & V3.6 TOKENS
            ===================================================================== */
         :root {
             --bg-night: #060913;
@@ -73,7 +73,7 @@
         .hub-rules-card { background: linear-gradient(145deg, rgba(29, 78, 216, 0.38), rgba(15, 23, 42, 0.92) 65%); }
 
         /* =====================================================================
-           2. DYNAMIC MODE LOGOS
+           2. DYNAMIC MODE LOGOS (14 MODES)
            ===================================================================== */
         .mode-logo {
             display: inline-flex;
@@ -121,6 +121,18 @@
         .mode-logo-house .mode-logo-sub { background: #1e293b; color: #fde047; }
         .mode-logo-nonpartisan { background: linear-gradient(135deg, #ea580c, #7e22ce); }
         .mode-logo-nonpartisan .mode-logo-sub { background: #ffffff; color: #1e1b4b; }
+        .mode-logo-allwild { background: linear-gradient(135deg, #2563eb, #9333ea, #db2777); }
+        .mode-logo-allwild .mode-logo-sub { background: #090d16; color: #fde047; }
+        .mode-logo-spin { background: linear-gradient(135deg, #0d9488, #2563eb); }
+        .mode-logo-spin .mode-logo-sub { background: #fef08a; color: #0f172a; }
+        .mode-logo-teams { background: linear-gradient(135deg, #1d4ed8, #dc2626); }
+        .mode-logo-teams .mode-logo-sub { background: #090d16; color: #bae6fd; }
+        .mode-logo-dos { background: linear-gradient(135deg, #d97706, #16a34a); }
+        .mode-logo-dos .mode-logo-sub { background: #090d16; color: #fef08a; }
+        .mode-logo-dare { background: linear-gradient(135deg, #be123c, #7c2d12); }
+        .mode-logo-dare .mode-logo-sub { background: #fde047; color: #450a0a; }
+        .mode-logo-liars { background: linear-gradient(135deg, #334155, #0f172a); border-color: #cbd5e1; }
+        .mode-logo-liars .mode-logo-sub { background: #facc15; color: #090d16; }
 
         /* =====================================================================
            3. FELT ARENA, BORDERLESS CENTER PILES & OVAL BOT SEATING
@@ -284,7 +296,6 @@
             filter: brightness(0.8) saturate(0.88);
         }
 
-        /* Smooth springy entrance when drawing a card */
         @keyframes springDrawIn {
             0% {
                 opacity: 0;
@@ -303,7 +314,6 @@
             animation: springDrawIn 0.44s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
         }
 
-        /* Smooth springy settle when landing on discard pile */
         @keyframes discardSpringLand {
             0% {
                 transform: scale(1.16) rotate(-5deg);
@@ -347,7 +357,6 @@
             --sym-color: #0f172a;
         }
 
-        /* Crisp white oval so colored Skip/Reverse/Number/Plus symbols have 100% contrast */
         .uno-card-oval {
             width: 82%;
             height: 70%;
@@ -369,7 +378,6 @@
             height: 100%;
         }
 
-        /* Colored Skip & Reverse symbol inside the white oval matching card color with crisp outline */
         .oval-action-svg {
             width: 34px;
             height: 34px;
@@ -507,7 +515,6 @@
             100% { background-position: 0% 50%; }
         }
 
-        /* Smooth flying card animations */
         .shuffle-weave-left { animation: weaveLeft 0.48s ease-in-out infinite alternate; }
         .shuffle-weave-right { animation: weaveRight 0.48s ease-in-out infinite alternate; }
         @keyframes weaveLeft {
@@ -622,7 +629,7 @@
     <div id="dealAnimLayer" class="fixed inset-0 pointer-events-none z-50"></div>
 
     <!-- =====================================================================
-         TOP NAVIGATION BAR (COINS + RARE WILD COINS)
+         TOP NAVIGATION BAR (COINS + RARE WILD COINS + ACCOUNT)
          ===================================================================== -->
     <header class="sticky top-0 z-40 backdrop-blur-xl bg-slate-950/85 border-b border-slate-800/80">
         <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
@@ -634,18 +641,22 @@
                 <div>
                     <div class="flex items-center gap-2">
                         <span class="font-display font-bold text-lg sm:text-xl tracking-tight text-white">UNO-multiversal</span>
-                        <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/40">v3.1</span>
+                        <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/40">v3.6</span>
+                        <button onclick="openAccountModal()" id="headerAccountBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-200 border border-sky-400/40 hover:bg-sky-500/30 transition cursor-pointer" title="Manage Account & Name">
+                            👤 <span id="headerPlayerName">Player1</span>
+                        </button>
                     </div>
-                    <p id="headerModeSubtitle" class="text-xs text-slate-400">Classic 4-Color UNO • 1.0x Normal Coins</p>
+                    <p id="headerModeSubtitle" class="text-xs text-slate-400">Classic 4-Color UNO • 1.0x Normal Coins • 93 Cosmetics</p>
                 </div>
             </div>
 
             <nav class="flex flex-wrap items-center gap-1.5 sm:gap-2">
                 <button onclick="switchScreen('menu')" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-amber-400 text-slate-950 shadow">Menu</button>
                 <button onclick="selectMode('classic'); startMatch();" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 hover:bg-emerald-500/30">Play</button>
-                <button onclick="switchScreen('modes')" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800/90 text-slate-200 border border-slate-700 hover:bg-slate-700">Modes</button>
+                <button onclick="switchScreen('modes')" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800/90 text-slate-200 border border-slate-700 hover:bg-slate-700">Modes (14)</button>
                 <button onclick="switchScreen('packs')" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-rose-500/20 text-rose-200 border border-rose-500/40 hover:bg-rose-500/30">3D Box</button>
-                <button onclick="switchScreen('locker')" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-purple-500/20 text-purple-200 border border-purple-500/40 hover:bg-purple-500/30">Cosmetics</button>
+                <button onclick="switchScreen('locker')" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-purple-500/20 text-purple-200 border border-purple-500/40 hover:bg-purple-500/30">Cosmetics (93)</button>
+                <button onclick="openAccountModal()" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-sky-500/20 text-sky-200 border border-sky-400/40 hover:bg-sky-500/30">Account</button>
                 <button onclick="switchScreen('rules')" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800/90 text-slate-200 border border-slate-700 hover:bg-slate-700">Rules</button>
 
                 <button onclick="toggleMute()" id="muteBtn" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-200 border border-slate-700 hover:bg-slate-700">SFX: ON</button>
@@ -670,7 +681,7 @@
         <div class="flex items-center justify-between gap-3 px-4 py-2 rounded-2xl bg-slate-900/85 border border-slate-800 text-xs sm:text-sm text-slate-200 shadow-lg">
             <div class="flex items-center gap-2.5 min-w-0">
                 <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
-                <span id="statusMessage" class="truncate font-medium">UNO-multiversal v3.1 ready! Colored Skip &amp; Reverse emblems, springy draw/play animations, Last-to-First Leaderboard, difficulty coin boosts &amp; rare Wild Coins.</span>
+                <span id="statusMessage" class="truncate font-medium">UNO-multiversal v3.6 ready! Custom accounts, randomized crashout bots, player emotions in chat, 14 modes &amp; 93 cosmetics.</span>
             </div>
             <span id="statusBadge" class="shrink-0 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-800 text-amber-300 border border-slate-700">MAIN MENU</span>
         </div>
@@ -685,14 +696,14 @@
         <section id="screen-menu" class="screen space-y-6">
             <div class="text-center space-y-3 pt-1">
                 <button onclick="switchScreen('modes')" class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-400/15 border border-amber-400/40 text-xs font-bold text-amber-300 hover:bg-amber-400/25 transition">
-                    <span>✨ What's New in v3.1</span>
+                    <span>✨ What's New in v3.6</span>
                     <span class="px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 font-black text-[10px]">View</span>
                 </button>
                 <h1 class="font-display text-4xl sm:text-6xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-red-400 via-amber-300 to-sky-400">
                     UNO-multiversal
                 </h1>
                 <p class="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
-                    Crisp colored Skip &amp; Reverse symbols, springy draw/play animations, Last-to-First leaderboards, difficulty-boosted coin payouts, and rare Wild Coins for premium Wild Card Skins.
+                    Custom player accounts &amp; names, wild crashout bots, live player emotions in chat, 14 game modes, 93 cosmetics, Last-to-First leaderboards, and rare Wild Coins.
                 </p>
             </div>
 
@@ -704,7 +715,7 @@
                         </span>
                         <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">Play Regular UNO</h2>
                         <p class="text-emerald-50/90 text-sm sm:text-base max-w-xl leading-relaxed">
-                            Classic 4-color UNO with colored Skip/Reverse ovals, springy draw &amp; discard arcs, and a Last-to-First leaderboard when the round wraps.
+                            Classic 4-color UNO with colored Skip/Reverse ovals, springy draw &amp; discard arcs, crashout bot reactions, and a Last-to-First leaderboard when the round wraps.
                         </p>
                     </div>
                     <div class="flex flex-wrap items-center gap-3">
@@ -724,16 +735,21 @@
                         </span>
                         <h3 class="font-display text-2xl sm:text-3xl font-bold text-white">Game Lobby</h3>
                         <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">
-                            Configure 1–9 bots (<strong class="text-amber-300" id="menuBotSummary">3 Bots</strong>), adjust Flex Draw Two &amp; Power thresholds, or join room <strong class="text-teal-300 font-mono" id="menuRoomSummary">MV-7742</strong>.
+                            Playing as <strong class="text-sky-300" id="menuAccountName">Player1</strong> (<span id="menuAccountEmotion">😎 Hyped</span>) • Configure 1–9 bots (<strong class="text-amber-300" id="menuBotSummary">3 Bots</strong>), adjust Flex Draw Two &amp; Power thresholds, or join room <strong class="text-teal-300 font-mono" id="menuRoomSummary">MV-7742</strong>.
                         </p>
                     </div>
-                    <div class="flex items-center justify-between pt-1">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
                         <button onclick="switchScreen('lobby')" class="text-sm font-bold text-teal-300 hover:text-teal-200">
                             Open Lobby &amp; Configs →
                         </button>
-                        <button onclick="startMatch()" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-teal-400 text-slate-950 hover:bg-teal-300 transition">
-                            Play Active Mode
-                        </button>
+                        <div class="flex items-center gap-2">
+                            <button onclick="openAccountModal()" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-sky-200 border border-sky-400/35 transition">
+                                Edit Account / Name
+                            </button>
+                            <button onclick="startMatch()" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-teal-400 text-slate-950 hover:bg-teal-300 transition">
+                                Play Active Mode
+                            </button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -742,21 +758,21 @@
                 <div onclick="switchScreen('modes')" class="hub-modes-card cursor-pointer rounded-3xl p-5 border border-rose-400/30 hover:border-rose-300/60 transition flex flex-col justify-between gap-3">
                     <div>
                         <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase bg-rose-500/25 text-rose-200 border border-rose-400/30">
-                            Difficulty Multipliers (0.8x–2.3x)
+                            14 Multiverse Modes • 0.85x–2.4x Coins
                         </span>
-                        <h3 class="font-display text-xl font-bold text-white mt-2">Game Modes</h3>
-                        <p class="text-xs text-slate-300 mt-1">Harder modes grant higher coin boosts &amp; better rare Wild Coin odds.</p>
+                        <h3 class="font-display text-xl font-bold text-white mt-2">Game Modes (14)</h3>
+                        <p class="text-xs text-slate-300 mt-1">Classic, Pop, Hell, No Mercy, Flip, Flex, House Rules, Nonpartisan, All Wild, Spin, Teams, DOS, Dare &amp; Liar's UNO.</p>
                     </div>
-                    <span class="text-xs font-bold text-rose-300">Browse 8 Modes →</span>
+                    <span class="text-xs font-bold text-rose-300">Browse 14 Modes →</span>
                 </div>
 
                 <div onclick="switchScreen('packs')" class="hub-skins-card cursor-pointer rounded-3xl p-5 border border-purple-400/30 hover:border-purple-300/60 transition flex flex-col justify-between gap-3">
                     <div>
                         <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase bg-purple-500/25 text-purple-200 border border-purple-400/30">
-                            3D Box &amp; Rare Wild Coins
+                            93 Cosmetics • 3D Box &amp; Rare WC
                         </span>
-                        <h3 class="font-display text-xl font-bold text-white mt-2">3D Box &amp; Cosmetics</h3>
-                        <p class="text-xs text-slate-300 mt-1">Spin the 3D box, open 27 rarities, and spend rare Wild Coins on premium Wild skins.</p>
+                        <h3 class="font-display text-xl font-bold text-white mt-2">3D Box &amp; Cosmetics (93)</h3>
+                        <p class="text-xs text-slate-300 mt-1">Spin the 3D box, open 27 rarities across 93 items, and spend rare Wild Coins on premium Wild skins.</p>
                     </div>
                     <span class="text-xs font-bold text-purple-300">Open 3D Box →</span>
                 </div>
@@ -767,7 +783,7 @@
                             Complete Rulebook
                         </span>
                         <h3 class="font-display text-xl font-bold text-white mt-2">Rules &amp; How to Play</h3>
-                        <p class="text-xs text-slate-300 mt-1">No Mercy, Flip, Flex, House Rules, Pop, Nonpartisan &amp; Wild Coin economy.</p>
+                        <p class="text-xs text-slate-300 mt-1">No Mercy, Flip, Flex, House Rules, Pop, Nonpartisan, Extra Modes &amp; Wild Coin economy.</p>
                     </div>
                     <span class="text-xs font-bold text-blue-300">Read Rules →</span>
                 </div>
@@ -847,7 +863,8 @@
                             <span class="text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-400/30">Multiplayer Room</span>
                             <h3 class="font-display text-xl font-bold text-white mt-1">Room <span id="lobbyRoomCode" class="text-amber-300 font-mono">MV-7742</span></h3>
                         </div>
-                        <div class="flex gap-1.5">
+                        <div class="flex flex-wrap gap-1.5">
+                            <button onclick="openAccountModal()" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-sky-500/20 hover:bg-sky-500/30 text-sky-200 border border-sky-400/35">Account</button>
                             <button onclick="cycleLobbyCode()" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">New Code</button>
                             <button onclick="togglePlayerReady()" id="readyToggleBtn" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-500 text-slate-950">Ready: YES</button>
                         </div>
@@ -857,11 +874,11 @@
             </div>
         </section>
 
-        <!-- 3. MODES -->
+        <!-- 3. MODES (14 MODES) -->
         <section id="screen-modes" class="screen hidden space-y-5">
             <div class="flex flex-wrap items-center justify-between gap-3">
                 <div>
-                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">Multiverse Game Modes &amp; Coin Multipliers</h2>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">Multiverse Game Modes (14 Modes)</h2>
                     <p class="text-sm text-slate-400">Easier modes grant lower coin boosts; Classic is 1.0x normal; harder modes pay significantly more coins &amp; rare Wild Coins.</p>
                 </div>
                 <button onclick="switchScreen('menu')" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">← Main Menu</button>
@@ -938,12 +955,12 @@
             </div>
         </section>
 
-        <!-- 5. COSMETICS LOCKER (COINS + PREMIUM WILD COIN WILD CARD SKINS) -->
+        <!-- 5. COSMETICS LOCKER (93 COSMETICS + PREMIUM WILD COIN WILD CARD SKINS) -->
         <section id="screen-locker" class="screen hidden space-y-6">
             <div class="flex flex-wrap items-center justify-between gap-3">
                 <div>
-                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">Cosmetics Locker &amp; Premium Wild Skins</h2>
-                    <p class="text-sm text-slate-400">Spend rare Wild Coins (WC) on exclusive Premium Wild Card Skins, or equip unlocked cosmetics.</p>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">Cosmetics Locker (93 Total Items)</h2>
+                    <p class="text-sm text-slate-400">Spend rare Wild Coins (WC) on exclusive Premium Wild Card Skins, or equip unlocked cosmetics across all 93 items.</p>
                 </div>
                 <button onclick="switchScreen('menu')" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">← Main Menu</button>
             </div>
@@ -954,7 +971,7 @@
         <section id="screen-rules" class="screen hidden space-y-5">
             <div class="flex flex-wrap items-center justify-between gap-3">
                 <div>
-                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">UNO-multiversal v3.1 Rules &amp; Economy</h2>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">UNO-multiversal v3.6 Rules &amp; Economy</h2>
                     <p class="text-sm text-slate-400">Modes, difficulty multipliers, rare Wild Coins, Last-to-First leaderboard &amp; extended rules.</p>
                 </div>
                 <button onclick="switchScreen('menu')" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">← Main Menu</button>
@@ -964,25 +981,23 @@
                 <div class="rounded-2xl bg-slate-900/90 border border-amber-400/35 p-5 space-y-2">
                     <h3 class="font-display text-lg font-bold text-amber-300">🪙 Coins, Difficulty Boosts &amp; Wild Coins (WC)</h3>
                     <ul class="list-disc pl-5 text-slate-300 space-y-1.5">
-                        <li><strong>Difficulty Coin Multipliers:</strong> Easier/relaxed modes give lower coin boosts (e.g., Nonpartisan 0.85x), <strong>Classic UNO is 1.0x normal</strong>, and harder modes boost payouts: House Rules (1.25x), UNO Pop (1.4x), UNO Flip (1.55x), UNO Flex (1.6x), Show 'Em No Mercy (2.0x), and UNO Hell (2.3x).</li>
-                        <li><strong>Rare Wild Coins (WC):</strong> Earned rarely in small amounts (+1 to +2 WC on wins/higher-difficulty rounds or rare pack drops). Spend WC in the Locker on <strong>Premium Wild Card Skins</strong> (Aurora Wild, Celestial Wild).</li>
+                        <li><strong>Difficulty Coin Multipliers:</strong> Easier/relaxed modes give lower coin boosts (e.g., Nonpartisan 0.85x), <strong>Classic UNO is 1.0x normal</strong>, and harder modes boost payouts up to 2.4x.</li>
+                        <li><strong>Rare Wild Coins (WC):</strong> Earned rarely in small amounts (+1 to +2 WC on wins/higher-difficulty rounds or rare pack drops). Spend WC in the Locker on <strong>Premium Wild Card Skins</strong>.</li>
                         <li><strong>Last-to-First Leaderboard:</strong> Every round/match concludes with a leaderboard ordered from <strong>Last Place to 1st Place</strong>.</li>
                     </ul>
                 </div>
 
                 <div class="rounded-2xl bg-slate-900/90 border border-rose-500/35 p-5 space-y-2">
-                    <h3 class="font-display text-lg font-bold text-rose-400">🔥 Mode Highlights</h3>
+                    <h3 class="font-display text-lg font-bold text-rose-400">🔥 14 Mode Highlights</h3>
                     <ul class="list-disc pl-5 text-slate-300 space-y-1.5">
-                        <li><strong>No Mercy:</strong> Equal/higher draw stacking (+2..+10), 25+ Mercy knockout, 7 swap, 0 pass, draw-until-playable, Discard All, Skip Everyone, Color Roulette, 1000-pt optional scoring.</li>
-                        <li><strong>UNO Flip:</strong> Light (R/B/G/Y) &amp; Dark (Pink/Teal/Orange/Purple) sides; Flip flips discard, draw &amp; hands; Wild Draw Color challenge.</li>
-                        <li><strong>UNO Flex:</strong> Configurable Draw Two count (default 1) &amp; Power thresholds; Flex Skip, Flex Reverse, Flex Wilds &amp; Wild All Flip.</li>
-                        <li><strong>House Rules, Pop &amp; Nonpartisan ("Nonparisism"):</strong> Up to 5 preset reaction rules + Wild Game Changer + +4 challenge; 12-card Pop Pile + Instant UNO; Orange/Purple + infinite "No Politics" skip cards.</li>
+                        <li><strong>Core &amp; Specialty:</strong> Classic, House Rules, UNO Pop, UNO Flip, UNO Flex, Show 'Em No Mercy, UNO Hell &amp; Nonpartisan ("Nonparisism").</li>
+                        <li><strong>Multiverse Extra Modes:</strong> <strong>UNO All Wild</strong> (every card is a Wild variant), <strong>UNO Spin</strong> (spin wheel events), <strong>UNO Teams</strong> (2v2/partner synergy), <strong>DOS</strong> (2-card number matching), <strong>UNO Dare</strong> (dare challenges or draw), and <strong>Liar's UNO</strong> (bluff &amp; call-out challenges).</li>
                     </ul>
                 </div>
             </div>
         </section>
 
-        <!-- 7. LIVE GAME ARENA + REACTIVE BOT CHAT -->
+        <!-- 7. LIVE GAME ARENA + REACTIVE BOT CHAT & PLAYER EMOTION PICKER -->
         <section id="screen-game" class="screen hidden space-y-4">
             <div id="houseRulesBanner" class="hidden rounded-2xl bg-amber-500/10 border border-amber-400/35 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
                 <div id="activeHouseRulesText" class="text-amber-200 font-semibold">Active House Rules: None</div>
@@ -1070,11 +1085,17 @@
 
                         <div id="playerHandPanel" class="px-4 pb-4 pt-2 flex flex-col items-center gap-2.5">
                             <div class="w-full max-w-4xl flex flex-wrap items-center justify-between gap-2">
-                                <div class="flex items-center gap-2">
-                                    <div class="px-3.5 py-1 rounded-full bg-slate-950/65 border-2 border-amber-400/80 text-xs font-bold text-white flex items-center gap-2 shadow">
-                                        <span>You</span>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <button onclick="openAccountModal()" class="px-3.5 py-1 rounded-full bg-slate-950/65 border-2 border-amber-400/80 hover:border-sky-400 text-xs font-bold text-white flex items-center gap-2 shadow transition cursor-pointer" title="Click to change name or account">
+                                        <span id="playerAvatarEmoji">🦊</span>
+                                        <span id="playerHudName">You</span>
                                         <span id="playerCardCount" class="text-amber-300 font-extrabold">0</span>
-                                    </div>
+                                    </button>
+                                    <select id="hudEmotionSelect" onchange="setPlayerEmotion(this.value)" aria-label="Change Player Emotion" class="px-2.5 py-1 rounded-full bg-slate-950/80 border border-sky-400/45 text-xs font-bold text-sky-200 focus:outline-none focus:border-amber-400 cursor-pointer">
+                                    </select>
+                                    <button onclick="triggerModeSpecialAction()" id="modeSpecialActionBtn" class="hidden px-2.5 py-1 rounded-full text-[11px] font-black bg-fuchsia-500/25 text-fuchsia-200 border border-fuchsia-400/50 hover:bg-fuchsia-500/40">
+                                        ⚡ Mode Action
+                                    </button>
                                     <button onclick="useNoPoliticsCard('player')" id="playerNoPoliticsBtn" class="hidden px-2.5 py-1 rounded-full text-[11px] font-black bg-orange-500/25 text-orange-200 border border-orange-400/50 hover:bg-orange-500/40">
                                         🚫 No Politics (∞)
                                     </button>
@@ -1100,26 +1121,85 @@
                     </div>
                 </div>
 
-                <!-- Live Reactive Bot Table Chat -->
+                <!-- Live Reactive Bot Table Chat + Player Emotion Bar -->
                 <div class="xl:col-span-4 rounded-3xl bg-slate-900/90 border border-slate-800 p-4 flex flex-col h-[640px]">
-                    <div class="flex items-center justify-between pb-2.5 border-b border-slate-800">
+                    <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-800">
                         <div>
                             <h3 class="font-display font-bold text-base text-white">💬 Live Table Chat</h3>
-                            <p class="text-[11px] text-slate-400">Bots react to +stacks, 7 swaps, 0 passes &amp; Nonpartisan chat!</p>
+                            <p class="text-[11px] text-slate-400">Crashout bots, player emotions &amp; Nonpartisan chat!</p>
                         </div>
                         <span class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">LIVE</span>
+                    </div>
+
+                    <!-- Quick Emotion Selector Strip -->
+                    <div class="py-2 border-b border-slate-800/80 space-y-1.5">
+                        <div class="flex items-center justify-between text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                            <span>Your Chat Emotion</span>
+                            <span id="chatActiveEmotionLabel" class="text-amber-300">😎 Hyped</span>
+                        </div>
+                        <div id="emotionQuickButtons" class="flex flex-wrap gap-1"></div>
                     </div>
 
                     <div id="chatMessages" class="flex-1 overflow-y-auto space-y-2.5 py-3 pr-1 text-xs"></div>
 
                     <form onsubmit="sendPlayerChat(event)" class="pt-2.5 border-t border-slate-800 flex gap-2">
-                        <input id="chatInput" type="text" maxlength="140" placeholder="Chat with the bots..." class="flex-1 px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-400">
+                        <input id="chatInput" type="text" maxlength="140" placeholder="Chat with your emotion badge..." class="flex-1 px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-400">
                         <button type="submit" class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs">Send</button>
                     </form>
                 </div>
             </div>
         </section>
     </main>
+
+    <!-- Player Account / Profile / Name Modal -->
+    <div id="accountModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="rounded-3xl bg-slate-900 border border-slate-700 p-6 max-w-md w-full space-y-4 shadow-2xl">
+            <div class="flex items-center justify-between">
+                <div>
+                    <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-400/35">Player Account &amp; Profile</span>
+                    <h3 class="font-display text-xl font-bold text-white mt-1">Create or Edit Account</h3>
+                </div>
+                <button onclick="closeAccountModal()" class="px-2.5 py-1 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-300">✕</button>
+            </div>
+
+            <div class="space-y-3 text-xs">
+                <div>
+                    <label class="block text-slate-400 font-bold mb-1">Display Name (Shown in Arena, Chat &amp; Leaderboard)</label>
+                    <input id="accountNameInput" type="text" maxlength="20" placeholder="Enter your name..." class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white font-bold focus:outline-none focus:border-amber-400">
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div>
+                        <label class="block text-slate-400 font-bold mb-1">Avatar Icon</label>
+                        <select id="accountAvatarSelect" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white font-bold focus:outline-none focus:border-amber-400">
+                            <option value="🦊">🦊 Fox</option>
+                            <option value="⚡">⚡ Bolt</option>
+                            <option value="👑">👑 Crown</option>
+                            <option value="👾">👾 Glitch</option>
+                            <option value="🔥">🔥 Flame</option>
+                            <option value="🐉">🐉 Dragon</option>
+                            <option value="🛸">🛸 UFO</option>
+                            <option value="🎭">🎭 Mask</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-slate-400 font-bold mb-1">Account PIN (Optional)</label>
+                        <input id="accountPinInput" type="text" maxlength="8" placeholder="4-digit PIN" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-amber-300 font-mono focus:outline-none focus:border-amber-400">
+                    </div>
+                </div>
+
+                <div class="flex gap-2 pt-1">
+                    <button onclick="saveCurrentAccountEdits()" class="flex-1 py-2.5 rounded-xl font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950">Save Name &amp; Profile</button>
+                    <button onclick="createNewAccountSlot()" class="px-3.5 py-2.5 rounded-xl font-bold bg-sky-500 hover:bg-sky-400 text-slate-950">+ New Account</button>
+                </div>
+            </div>
+
+            <div class="pt-2 border-t border-slate-800 space-y-2">
+                <div class="text-[11px] font-black uppercase tracking-wider text-slate-400">Saved Accounts (Click to Switch)</div>
+                <div id="savedAccountsList" class="max-h-36 overflow-y-auto space-y-1.5 text-xs"></div>
+            </div>
+        </div>
+    </div>
 
     <!-- Choice Modal -->
     <div id="choiceModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
@@ -1295,7 +1375,7 @@
         })();
 
         /* =====================================================================
-           2. 27 RARITIES, COSMETICS & PREMIUM WILD COIN SKINS
+           2. 27 RARITIES, 93 COSMETICS & PREMIUM WILD COIN SKINS
            ===================================================================== */
         const RARITIES_27 = [
             { rank: 1, name: 'Common', color: '#94a3b8', refund: 12 },
@@ -1327,31 +1407,91 @@
             { rank: 27, name: 'Overload', color: '#ff2a85', refund: 1150 }
         ];
 
+        // 93 total cosmetics across 5 categories (20 + 20 + 18 + 18 + 17 = 93)
         const COSMETICS_CATALOG = {
             cardSkins: [
                 { id: 'card_classic', name: 'Classic Gloss', cssClass: 'skin-card-classic', preview: '🃏' },
                 { id: 'card_obsidian', name: 'Obsidian Matte', cssClass: 'skin-card-obsidian', preview: '🖤' },
                 { id: 'card_neon', name: 'Cyber Neon', cssClass: 'skin-card-neon', preview: '⚡' },
                 { id: 'card_royal', name: 'Royal Gold', cssClass: 'skin-card-royal', preview: '👑' },
-                { id: 'card_void', name: 'Void Astral', cssClass: 'skin-card-void', preview: '🌌' }
+                { id: 'card_void', name: 'Void Astral', cssClass: 'skin-card-void', preview: '🌌' },
+                { id: 'card_crimson', name: 'Crimson Velvet', cssClass: 'skin-card-obsidian', preview: '🌹' },
+                { id: 'card_arctic', name: 'Arctic Frost', cssClass: 'skin-card-neon', preview: '❄️' },
+                { id: 'card_emerald', name: 'Jade Relic', cssClass: 'skin-card-classic', preview: '🟢' },
+                { id: 'card_solar', name: 'Solar Flare', cssClass: 'skin-card-royal', preview: '☀️' },
+                { id: 'card_synth', name: 'Synthwave 84', cssClass: 'skin-card-void', preview: '🌆' },
+                { id: 'card_toxic', name: 'Toxic Slime', cssClass: 'skin-card-neon', preview: '🧪' },
+                { id: 'card_marble', name: 'Carrara Marble', cssClass: 'skin-card-classic', preview: '🏛️' },
+                { id: 'card_phantom', name: 'Phantom Mist', cssClass: 'skin-card-void', preview: '👻' },
+                { id: 'card_copper', name: 'Steampunk Copper', cssClass: 'skin-card-obsidian', preview: '⚙️' },
+                { id: 'card_sakura', name: 'Sakura Blossom', cssClass: 'skin-card-classic', preview: '🌸' },
+                { id: 'card_hologram', name: 'Holo Grid', cssClass: 'skin-card-neon', preview: '💠' },
+                { id: 'card_obsidian_gold', name: 'Pharaoh Obsidian', cssClass: 'skin-card-royal', preview: '🏺' },
+                { id: 'card_starlight', name: 'Starlight Glass', cssClass: 'skin-card-void', preview: '🌠' },
+                { id: 'card_magma_skin', name: 'Volcanic Slate', cssClass: 'skin-card-obsidian', preview: '🪨' },
+                { id: 'card_hyper_chrome', name: 'Hyper Chrome', cssClass: 'skin-card-neon', preview: '🪙' }
             ],
             tableSkins: [
                 { id: 'table_emerald', name: 'Emerald Felt', cssClass: 'table-skin-emerald', preview: '🟩' },
                 { id: 'table_midnight', name: 'Midnight Casino', cssClass: 'table-skin-midnight', preview: '🟦' },
                 { id: 'table_inferno', name: 'Inferno Pit', cssClass: 'table-skin-inferno', preview: '🟥' },
                 { id: 'table_cosmic', name: 'Cosmic Nebula', cssClass: 'table-skin-cosmic', preview: '🟪' },
-                { id: 'table_gilded', name: 'Gilded Lounge', cssClass: 'table-skin-gilded', preview: '🟨' }
+                { id: 'table_gilded', name: 'Gilded Lounge', cssClass: 'table-skin-gilded', preview: '🟨' },
+                { id: 'table_abyss', name: 'Deep Trench', cssClass: 'table-skin-midnight', preview: '🌊' },
+                { id: 'table_velvet_wine', name: 'Burgundy Salon', cssClass: 'table-skin-inferno', preview: '🍷' },
+                { id: 'table_aurora_felt', name: 'Polar Felt', cssClass: 'table-skin-cosmic', preview: '🌌' },
+                { id: 'table_jade_hall', name: 'Imperial Jade', cssClass: 'table-skin-emerald', preview: '🎍' },
+                { id: 'table_amber_vault', name: 'Amber Vault', cssClass: 'table-skin-gilded', preview: '🔶' },
+                { id: 'table_eclipse', name: 'Total Eclipse', cssClass: 'table-skin-midnight', preview: '🌑' },
+                { id: 'table_plasma', name: 'Plasma Arena', cssClass: 'table-skin-cosmic', preview: '🔮' },
+                { id: 'table_cinder', name: 'Cinder Forge', cssClass: 'table-skin-inferno', preview: '🌋' },
+                { id: 'table_mint_breeze', name: 'Mint Club', cssClass: 'table-skin-emerald', preview: '🍃' },
+                { id: 'table_royal_velvet', name: 'Sovereign Velvet', cssClass: 'table-skin-gilded', preview: '👑' },
+                { id: 'table_cyber_grid', name: 'Cyber Grid', cssClass: 'table-skin-midnight', preview: '🖥️' },
+                { id: 'table_starforge', name: 'Starforge Deck', cssClass: 'table-skin-cosmic', preview: '✨' },
+                { id: 'table_crimson_arena', name: 'Blood Moon Pit', cssClass: 'table-skin-inferno', preview: '🌕' },
+                { id: 'table_forest_canopy', name: 'Canopy Table', cssClass: 'table-skin-emerald', preview: '🌲' },
+                { id: 'table_sunburst', name: 'Sunburst Felt', cssClass: 'table-skin-gilded', preview: '🌞' }
             ],
             tableDecor: [
                 { id: 'decor_lamps', name: 'Multiverse Lamps', icon: '🏮' },
                 { id: 'decor_dice', name: 'Lucky Dice & Chips', icon: '🎲' },
                 { id: 'decor_ember', name: 'Ember Braziers', icon: '🔥' },
-                { id: 'decor_crystal', name: 'Starlight Crystals', icon: '💎' }
+                { id: 'decor_crystal', name: 'Starlight Crystals', icon: '💎' },
+                { id: 'decor_hourglass', name: 'Chrono Hourglass', icon: '⏳' },
+                { id: 'decor_compass', name: 'Multiverse Compass', icon: '🧭' },
+                { id: 'decor_trophy', name: 'Champion Cup', icon: '🏆' },
+                { id: 'decor_bonsai', name: 'Zen Bonsai', icon: '🪴' },
+                { id: 'decor_totem', name: 'Crashout Totem', icon: '🗿' },
+                { id: 'decor_bell', name: 'Dealer Bell', icon: '🔔' },
+                { id: 'decor_cards_stack', name: 'Dealer Shoe', icon: '🎴' },
+                { id: 'decor_meteor', name: 'Meteor Shard', icon: '☄️' },
+                { id: 'decor_crown_pillow', name: 'Royal Cushion', icon: '🛋️' },
+                { id: 'decor_neon_sign', name: 'UNO Neon Sign', icon: '🪧' },
+                { id: 'decor_orb', name: 'Oracle Orb', icon: '🔮' },
+                { id: 'decor_phoenix_feather', name: 'Phoenix Plume', icon: '🪶' },
+                { id: 'decor_vault_key', name: 'Wild Vault Key', icon: '🗝️' },
+                { id: 'decor_confetti', name: 'Party Popper', icon: '🎉' }
             ],
             playEffects: [
                 { id: 'fx_spark', name: 'Spark Burst', icon: '✨' },
                 { id: 'fx_bolt', name: 'Arc Lightning', icon: '⚡' },
-                { id: 'fx_shockwave', name: 'Pulse Shockwave', icon: '💥' }
+                { id: 'fx_shockwave', name: 'Pulse Shockwave', icon: '💥' },
+                { id: 'fx_flame', name: 'Inferno Trail', icon: '🔥' },
+                { id: 'fx_frost', name: 'Cryo Shard', icon: '❄️' },
+                { id: 'fx_star', name: 'Nova Starburst', icon: '🌟' },
+                { id: 'fx_sonic', name: 'Sonic Boom', icon: '🔊' },
+                { id: 'fx_glitch', name: 'Pixel Glitch', icon: '👾' },
+                { id: 'fx_rainbow', name: 'Prismatic Arc', icon: '🌈' },
+                { id: 'fx_shadow', name: 'Shadow Rift', icon: '🌑' },
+                { id: 'fx_gold_dust', name: 'Midas Dust', icon: '🪙' },
+                { id: 'fx_laser', name: 'Laser Sweep', icon: '🔴' },
+                { id: 'fx_meteor_fx', name: 'Comet Slam', icon: '☄️' },
+                { id: 'fx_wind', name: 'Gale Vortex', icon: '🌪️' },
+                { id: 'fx_heart', name: 'Heart Pulse', icon: '💖' },
+                { id: 'fx_clover', name: 'Lucky Clover', icon: '🍀' },
+                { id: 'fx_crown_fx', name: 'Sovereign Flare', icon: '👑' },
+                { id: 'fx_overload', name: 'Overload Surge', icon: '🔋' }
             ],
             wildTextures: [
                 { id: 'wild_classic', name: '4-Color Spectrum', cssClass: 'wild-tex-classic', preview: '🌈' },
@@ -1360,7 +1500,17 @@
                 { id: 'wild_galaxy', name: 'Deep Galaxy', cssClass: 'wild-tex-galaxy', preview: '🪐' },
                 { id: 'wild_carbon', name: 'Carbon Weave', cssClass: 'wild-tex-carbon', preview: '🏁' },
                 { id: 'wild_wc_aurora', name: 'Premium Aurora Wild', cssClass: 'wild-tex-wc-aurora', preview: '✨', wcPrice: 3 },
-                { id: 'wild_wc_celestial', name: 'Premium Celestial Wild', cssClass: 'wild-tex-wc-celestial', preview: '👑', wcPrice: 5 }
+                { id: 'wild_wc_celestial', name: 'Premium Celestial Wild', cssClass: 'wild-tex-wc-celestial', preview: '👑', wcPrice: 5 },
+                { id: 'wild_wc_nebula', name: 'Premium Nebula Wild', cssClass: 'wild-tex-wc-aurora', preview: '🌌', wcPrice: 4 },
+                { id: 'wild_wc_solaris', name: 'Premium Solaris Wild', cssClass: 'wild-tex-wc-celestial', preview: '☀️', wcPrice: 6 },
+                { id: 'wild_wc_hyperion', name: 'Premium Hyperion Wild', cssClass: 'wild-tex-prism', preview: '💠', wcPrice: 7 },
+                { id: 'wild_plasma_2', name: 'Plasma Swirl', cssClass: 'wild-tex-prism', preview: '🌀' },
+                { id: 'wild_ember_2', name: 'Ember Melt', cssClass: 'wild-tex-magma', preview: '🔥' },
+                { id: 'wild_starfield_2', name: 'Starfield Drift', cssClass: 'wild-tex-galaxy', preview: '⭐' },
+                { id: 'wild_kevlar_2', name: 'Kevlar Matrix', cssClass: 'wild-tex-carbon', preview: '🛡️' },
+                { id: 'wild_iridescent_2', name: 'Iridescent Wave', cssClass: 'wild-tex-prism', preview: '🌊' },
+                { id: 'wild_supernova_2', name: 'Supernova Ring', cssClass: 'wild-tex-magma', preview: '💥' },
+                { id: 'wild_void_2', name: 'Event Horizon', cssClass: 'wild-tex-galaxy', preview: '🕳️' }
             ]
         };
 
@@ -1412,7 +1562,7 @@
         ];
 
         /* =====================================================================
-           3. MODES & DIFFICULTY COIN MULTIPLIERS (DEFAULT CLASSIC = 1.0x)
+           3. ALL 14 GAME MODES & DIFFICULTY COIN MULTIPLIERS
            ===================================================================== */
         const GAME_MODES = [
             {
@@ -1425,7 +1575,7 @@
                 logoClass: 'mode-logo-classic',
                 logoMain: 'UNO',
                 logoSub: 'CLASSIC',
-                subtitle: 'Classic 4-Color UNO • 1.0x Normal Coins',
+                subtitle: 'Classic 4-Color UNO • 1.0x Normal Coins • 93 Cosmetics',
                 desc: 'Default standard 4-color UNO with 1.0x normal coin payouts and an infinite reshuffling deck.',
                 colors: ['red', 'blue', 'green', 'yellow'],
                 handSize: 7,
@@ -1542,13 +1692,159 @@
                 colors: ['red', 'blue', 'green', 'yellow', 'purple', 'pink', 'orange', 'teal'],
                 handSize: 7,
                 goalPoints: 1000
+            },
+            {
+                id: 'allwild',
+                name: 'UNO All Wild',
+                difficultyLabel: 'Chaotic (1.7x)',
+                coinMultiplier: 1.7,
+                baseCoinReward: 115,
+                wcChance: 0.32,
+                logoClass: 'mode-logo-allwild',
+                logoMain: 'UNO',
+                logoSub: 'ALL WILD',
+                subtitle: 'Chaotic (1.7x Coins) • Every Card Is Wild!',
+                desc: 'No matching colors required—every card is a Wild variant including Wild Skip, Wild Reverse, and Wild +2/+4.',
+                colors: ['red', 'blue', 'green', 'yellow'],
+                handSize: 7,
+                goalPoints: 500
+            },
+            {
+                id: 'spin',
+                name: 'UNO Spin',
+                difficultyLabel: 'Hard (1.45x)',
+                coinMultiplier: 1.45,
+                baseCoinReward: 100,
+                wcChance: 0.26,
+                logoClass: 'mode-logo-spin',
+                logoMain: 'UNO',
+                logoSub: 'SPIN',
+                subtitle: 'Hard (1.45x Coins) • Wheel Spin Chaos',
+                desc: 'Trigger wheel spins for sudden hand swaps, draw bursts, or color shifts.',
+                colors: ['red', 'blue', 'green', 'yellow'],
+                handSize: 7,
+                goalPoints: 500
+            },
+            {
+                id: 'teams',
+                name: 'UNO Teams',
+                difficultyLabel: 'Medium+ (1.3x)',
+                coinMultiplier: 1.3,
+                baseCoinReward: 90,
+                wcChance: 0.22,
+                logoClass: 'mode-logo-teams',
+                logoMain: 'UNO',
+                logoSub: 'TEAMS',
+                subtitle: 'Medium+ (1.3x Coins) • Squad & Rival Dynamics',
+                desc: 'Team up across the table while bots crash out when rivals stack draw cards.',
+                colors: ['red', 'blue', 'green', 'yellow'],
+                handSize: 7,
+                goalPoints: 500
+            },
+            {
+                id: 'dos',
+                name: 'DOS',
+                difficultyLabel: 'Medium (1.2x)',
+                coinMultiplier: 1.2,
+                baseCoinReward: 85,
+                wcChance: 0.18,
+                logoClass: 'mode-logo-dos',
+                logoMain: 'DOS',
+                logoSub: 'DUAL MATCH',
+                subtitle: 'Medium (1.2x Coins) • Fast Dual-Card Pace',
+                desc: 'High-speed matching with bonus rewards and fiery bot reactions.',
+                colors: ['red', 'blue', 'green', 'yellow'],
+                handSize: 7,
+                goalPoints: 200
+            },
+            {
+                id: 'dare',
+                name: 'UNO Dare',
+                difficultyLabel: 'Hard+ (1.65x)',
+                coinMultiplier: 1.65,
+                baseCoinReward: 115,
+                wcChance: 0.34,
+                logoClass: 'mode-logo-dare',
+                logoMain: 'UNO',
+                logoSub: 'DARE',
+                subtitle: 'Hard+ (1.65x Coins) • Bold Dares or Draw',
+                desc: 'Take bold dare challenges in chat or draw extra penalty cards—bots crash out hard on big dares!',
+                colors: ['red', 'blue', 'green', 'yellow'],
+                handSize: 7,
+                goalPoints: 500
+            },
+            {
+                id: 'liars',
+                name: "Liar's UNO",
+                difficultyLabel: 'Nightmare (2.4x)',
+                coinMultiplier: 2.4,
+                baseCoinReward: 160,
+                wcChance: 0.45,
+                logoClass: 'mode-logo-liars',
+                logoMain: 'UNO',
+                logoSub: "LIAR'S",
+                subtitle: 'Nightmare (2.4x Coins) • Bluff, Catch & Crashout',
+                desc: 'High-stakes bluffing and call-outs with massive coin multipliers and maximum bot crashouts.',
+                colors: ['red', 'blue', 'green', 'yellow'],
+                handSize: 7,
+                goalPoints: 1000
             }
         ];
 
-        const BOT_ROSTER_NAMES = [
-            'Bot 1', 'Bot 2', 'Bot 3', 'Bot 4', 'Bot 5',
-            'Bot 6', 'Bot 7', 'Bot 8', 'Bot 9'
+        const PLAYER_EMOTIONS = [
+            { id: 'hyped', label: '😎 Hyped', badge: '😎 HYPED' },
+            { id: 'happy', label: '😄 Happy', badge: '😄 HAPPY' },
+            { id: 'neutral', label: '😐 Neutral', badge: '😐 NEUTRAL' },
+            { id: 'smug', label: '😏 Smug', badge: '😏 SMUG' },
+            { id: 'upset', label: '😒 Upset', badge: '😒 UPSET' },
+            { id: 'mad', label: '😡 Mad', badge: '😡 MAD' },
+            { id: 'crashout', label: '🤯 Crashout', badge: '🤯 CRASHOUT' },
+            { id: 'chaotic', label: '🤪 Chaotic', badge: '🤪 CHAOTIC' }
         ];
+
+        // Ultra-random bot name generator parts (hundreds of quirky combinations)
+        const BOT_PREFIXES = [
+            'Sir', 'Lil', 'Captain', 'Turbo', 'Bloop', 'DJ', 'Zappy', 'Count', 'Mochi', 'Wobble',
+            'Baron', 'Noodle', 'Pickle', 'Crispy', 'Giga', 'Snacc', 'Bongo', 'Yeet', 'Taco', 'Quack',
+            'Professor', 'Salty', 'Fizzy', 'Vibe', 'Cheddar', 'Spooky', 'Ramen', 'Bonk', 'Kilo', 'Zebra'
+        ];
+        const BOT_CORES = [
+            'Waffle', 'Goblin', 'Baguette', 'Toaster', 'Cactus', 'Gremlin', 'Pigeon', 'Nacho', 'Meteor', 'Donut',
+            'Hamster', 'Banana', 'Potato', 'Raccoon', 'Turnip', 'Sloth', 'Yeti', 'Dumpling', 'Cheeto', 'Biscuit',
+            'Tornado', 'Penguin', 'Sprout', 'Muffin', 'Lobster', 'Nugget', 'Gnome', 'Kangaroo', 'Pretzel', 'Octopus'
+        ];
+        const BOT_SUFFIXES = [
+            '9000', '_exe', 'X', 'Supreme', 'Deluxe', 'Jr', 'Omega', '404', 'Pro', 'Prime',
+            'V2', 'Max', 'Zero', 'Z', 'Plus', 'Turbo', 'PrimeX', 'Lite', 'Boss', 'Void'
+        ];
+
+        function generateRandomBotNames(count) {
+            const used = new Set();
+            const result = [];
+            let guard = 0;
+            while (result.length < count && guard < 300) {
+                guard++;
+                const p = BOT_PREFIXES[Math.floor(Math.random() * BOT_PREFIXES.length)];
+                const c = BOT_CORES[Math.floor(Math.random() * BOT_CORES.length)];
+                const s = BOT_SUFFIXES[Math.floor(Math.random() * BOT_SUFFIXES.length)];
+                const style = Math.floor(Math.random() * 4);
+                let candidate = `${p}${c}`;
+                if (style === 1) candidate = `${p}_${c}_${s}`;
+                else if (style === 2) candidate = `${c}-${s}-${Math.floor(10 + Math.random() * 89)}`;
+                else if (style === 3) candidate = `${p}${s}${Math.floor(1 + Math.random() * 99)}`;
+
+                if (!used.has(candidate)) {
+                    used.add(candidate);
+                    result.push(candidate);
+                }
+            }
+            while (result.length < count) {
+                result.push(`ChaosBot_${Math.floor(1000 + Math.random() * 8999)}`);
+            }
+            return result;
+        }
+
+        let currentMatchBotNames = generateRandomBotNames(9);
 
         const PRESET_HOUSE_PROMPTS = [
             'Click "⚡ REACT NOW!" First',
@@ -1562,9 +1858,9 @@
         ];
 
         /* =====================================================================
-           4. STATE & UI HELPERS
+           4. STATE, ACCOUNTS, EMOTIONS & UI HELPERS
            ===================================================================== */
-        const STORAGE_KEY = 'uno_multiversal_v31_state';
+        const STORAGE_KEY = 'uno_multiversal_v36_state';
         const defaultState = {
             coins: 200,
             wildCoins: 2,
@@ -1573,6 +1869,16 @@
             scoringEnabled: false,
             roomCode: 'MV-7742',
             playerReady: true,
+            activeAccountId: 'acc_1',
+            playerEmotion: 'hyped',
+            accounts: [
+                {
+                    id: 'acc_1',
+                    name: 'Player1',
+                    avatar: '🦊',
+                    pin: ''
+                }
+            ],
             flexConfig: {
                 flexDrawTwoEveryoneCount: 1,
                 powerThresholds: {
@@ -1602,12 +1908,22 @@
 
         function loadState() {
             try {
-                const raw = localStorage.getItem(STORAGE_KEY);
+                const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('uno_multiversal_v31_state');
                 if (!raw) return structuredClone(defaultState);
                 const parsed = JSON.parse(raw);
+                const accounts = Array.isArray(parsed.accounts) && parsed.accounts.length > 0
+                    ? parsed.accounts
+                    : structuredClone(defaultState.accounts);
+                const activeAccountId = accounts.some(a => a.id === parsed.activeAccountId)
+                    ? parsed.activeAccountId
+                    : accounts[0].id;
+
                 return {
                     ...structuredClone(defaultState),
                     ...parsed,
+                    accounts,
+                    activeAccountId,
+                    playerEmotion: PLAYER_EMOTIONS.some(e => e.id === parsed.playerEmotion) ? parsed.playerEmotion : 'hyped',
                     coins: Number.isFinite(Number(parsed.coins)) ? Number(parsed.coins) : 200,
                     wildCoins: Number.isFinite(Number(parsed.wildCoins)) ? Number(parsed.wildCoins) : 2,
                     botCount: Math.max(1, Math.min(9, Number(parsed.botCount) || 3)),
@@ -1631,6 +1947,166 @@
             try {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
             } catch (_) {}
+        }
+
+        function getActiveAccount() {
+            return appState.accounts.find(a => a.id === appState.activeAccountId) || appState.accounts[0];
+        }
+
+        function getActiveEmotionObj() {
+            return PLAYER_EMOTIONS.find(e => e.id === appState.playerEmotion) || PLAYER_EMOTIONS[0];
+        }
+
+        function syncPlayerIdentityInActiveGame(oldName, newName) {
+            if (!game || !game.players || !game.players[0]) return;
+            game.players[0].name = newName;
+            if (game.scores && oldName && game.scores[oldName] !== undefined && oldName !== newName) {
+                game.scores[newName] = (game.scores[newName] || 0) + game.scores[oldName];
+                delete game.scores[oldName];
+            }
+            renderGameUI();
+        }
+
+        function openAccountModal() {
+            SoundFX.click();
+            const acc = getActiveAccount();
+            document.getElementById('accountNameInput').value = acc.name;
+            document.getElementById('accountAvatarSelect').value = acc.avatar || '🦊';
+            document.getElementById('accountPinInput').value = acc.pin || '';
+            renderSavedAccountsList();
+            document.getElementById('accountModal').classList.remove('hidden');
+        }
+
+        function closeAccountModal() {
+            document.getElementById('accountModal').classList.add('hidden');
+        }
+
+        function saveCurrentAccountEdits() {
+            const acc = getActiveAccount();
+            const oldName = acc.name;
+            const rawName = document.getElementById('accountNameInput').value.trim();
+            const newName = rawName || 'Player1';
+            const avatar = document.getElementById('accountAvatarSelect').value || '🦊';
+            const pin = document.getElementById('accountPinInput').value.trim();
+
+            acc.name = newName;
+            acc.avatar = avatar;
+            acc.pin = pin;
+            saveState();
+            syncPlayerIdentityInActiveGame(oldName, newName);
+            refreshAllHeaders();
+            renderSavedAccountsList();
+            SoundFX.coinGain();
+            setStatus(`Account updated: ${avatar} ${newName}`, 'ACCOUNT');
+        }
+
+        function createNewAccountSlot() {
+            const rawName = document.getElementById('accountNameInput').value.trim();
+            const avatar = document.getElementById('accountAvatarSelect').value || '⚡';
+            const pin = document.getElementById('accountPinInput').value.trim();
+            const newId = `acc_${Date.now()}`;
+            const finalName = rawName || `Player${appState.accounts.length + 1}`;
+            const prevAcc = getActiveAccount();
+
+            appState.accounts.push({
+                id: newId,
+                name: finalName,
+                avatar,
+                pin
+            });
+            appState.activeAccountId = newId;
+            saveState();
+            syncPlayerIdentityInActiveGame(prevAcc.name, finalName);
+            refreshAllHeaders();
+            renderSavedAccountsList();
+            SoundFX.packOpen();
+            addChatMessage('Account System', `${avatar} ${finalName} joined the table!`, 'ACCOUNT', false);
+            setStatus(`Created & switched to account: ${avatar} ${finalName}`, 'NEW ACCOUNT');
+        }
+
+        function switchAccountById(accId) {
+            const target = appState.accounts.find(a => a.id === accId);
+            if (!target) return;
+            const prevAcc = getActiveAccount();
+            appState.activeAccountId = target.id;
+            saveState();
+            document.getElementById('accountNameInput').value = target.name;
+            document.getElementById('accountAvatarSelect').value = target.avatar || '🦊';
+            document.getElementById('accountPinInput').value = target.pin || '';
+            syncPlayerIdentityInActiveGame(prevAcc.name, target.name);
+            refreshAllHeaders();
+            renderSavedAccountsList();
+            SoundFX.click();
+            setStatus(`Switched account to ${target.avatar} ${target.name}`, 'ACCOUNT');
+        }
+
+        function renderSavedAccountsList() {
+            const list = document.getElementById('savedAccountsList');
+            if (!list) return;
+            list.innerHTML = '';
+            appState.accounts.forEach(acc => {
+                const active = acc.id === appState.activeAccountId;
+                const row = document.createElement('div');
+                row.className = `flex items-center justify-between px-3 py-2 rounded-xl border ${
+                    active ? 'bg-sky-500/15 border-sky-400/50 text-white' : 'bg-slate-950/80 border-slate-800 text-slate-300'
+                }`;
+                row.innerHTML = `
+                    <div class="flex items-center gap-2 font-bold">
+                        <span>${acc.avatar || '🦊'}</span>
+                        <span>${acc.name}</span>
+                        ${acc.pin ? '<span class="text-[10px] text-amber-300">🔒</span>' : ''}
+                    </div>
+                    <button onclick="switchAccountById('${acc.id}')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold ${
+                        active ? 'bg-amber-400 text-slate-950' : 'bg-slate-800 hover:bg-slate-700 text-white'
+                    }">${active ? 'Active' : 'Switch'}</button>
+                `;
+                list.appendChild(row);
+            });
+        }
+
+        function setPlayerEmotion(emotionId) {
+            if (!PLAYER_EMOTIONS.some(e => e.id === emotionId)) return;
+            appState.playerEmotion = emotionId;
+            saveState();
+            SoundFX.click();
+            refreshEmotionUI();
+            const acc = getActiveAccount();
+            const emo = getActiveEmotionObj();
+            addChatMessage(acc.name, `is now feeling ${emo.label}!`, emo.badge, false);
+            setStatus(`${acc.name} emotion: ${emo.label}`, 'EMOTION');
+        }
+
+        function refreshEmotionUI() {
+            const emo = getActiveEmotionObj();
+            const sel = document.getElementById('hudEmotionSelect');
+            if (sel) sel.value = emo.id;
+            const lbl = document.getElementById('chatActiveEmotionLabel');
+            if (lbl) lbl.textContent = emo.label;
+
+            const quickWrap = document.getElementById('emotionQuickButtons');
+            if (quickWrap) {
+                quickWrap.innerHTML = '';
+                PLAYER_EMOTIONS.forEach(item => {
+                    const isAct = item.id === emo.id;
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.onclick = () => setPlayerEmotion(item.id);
+                    btn.textContent = item.label;
+                    btn.className = `px-2 py-0.5 rounded-lg text-[10px] font-bold border transition cursor-pointer ${
+                        isAct
+                            ? 'bg-amber-400 text-slate-950 border-amber-300 shadow'
+                            : 'bg-slate-950/80 hover:bg-slate-800 text-slate-300 border-slate-700'
+                    }`;
+                    quickWrap.appendChild(btn);
+                });
+            }
+        }
+
+        function initEmotionDropdown() {
+            const sel = document.getElementById('hudEmotionSelect');
+            if (!sel) return;
+            sel.innerHTML = PLAYER_EMOTIONS.map(e => `<option value="${e.id}">${e.label}</option>`).join('');
+            refreshEmotionUI();
         }
 
         function getActiveMode() {
@@ -1690,6 +2166,11 @@
 
         function refreshLobbyUI() {
             const mode = getActiveMode();
+            const acc = getActiveAccount();
+            const emo = getActiveEmotionObj();
+            document.getElementById('headerPlayerName').textContent = `${acc.avatar || '🦊'} ${acc.name}`;
+            document.getElementById('menuAccountName').textContent = `${acc.avatar || '🦊'} ${acc.name}`;
+            document.getElementById('menuAccountEmotion').textContent = emo.label;
             document.getElementById('menuBotSummary').textContent = `${appState.botCount} Bot${appState.botCount > 1 ? 's' : ''}`;
             document.getElementById('menuRoomSummary').textContent = appState.roomCode;
             document.getElementById('botCountLabel').textContent = `${appState.botCount} Bot${appState.botCount > 1 ? 's' : ''}`;
@@ -1730,13 +2211,13 @@
             youChip.className = `px-2.5 py-1 rounded-xl font-bold border ${
                 appState.playerReady ? 'bg-emerald-500/20 text-emerald-200 border-emerald-400/40' : 'bg-slate-800 text-slate-300 border-slate-700'
             }`;
-            youChip.textContent = `You (${appState.playerReady ? 'Ready' : 'Not Ready'})`;
+            youChip.textContent = `${acc.avatar || '🦊'} ${acc.name} (${appState.playerReady ? 'Ready' : 'Not Ready'})`;
             roster.appendChild(youChip);
 
             for (let i = 0; i < appState.botCount; i++) {
                 const chip = document.createElement('span');
                 chip.className = 'px-2.5 py-1 rounded-xl font-semibold bg-sky-500/15 text-sky-200 border border-sky-400/30';
-                chip.textContent = `${BOT_ROSTER_NAMES[i]} • Ready`;
+                chip.textContent = `${currentMatchBotNames[i]} • Ready`;
                 roster.appendChild(chip);
             }
         }
@@ -1764,6 +2245,7 @@
             document.getElementById('headerModeSubtitle').textContent = mode.subtitle;
             buildBotButtons1To9();
             refreshLobbyUI();
+            refreshEmotionUI();
             applyCosmeticsToPage();
         }
 
@@ -1782,9 +2264,10 @@
         function setBotCount(n) {
             SoundFX.click();
             appState.botCount = Math.max(1, Math.min(9, n));
+            currentMatchBotNames = generateRandomBotNames(9);
             saveState();
             refreshAllHeaders();
-            setStatus(`Lobby set to ${appState.botCount} bot${appState.botCount > 1 ? 's' : ''}.`, 'LOBBY');
+            setStatus(`Lobby set to ${appState.botCount} bot${appState.botCount > 1 ? 's' : ''} with fresh random names!`, 'LOBBY');
         }
 
         function cycleLobbyCode() {
@@ -2151,7 +2634,7 @@
         }
 
         /* =====================================================================
-           7. LIVE TABLE CHAT & REACTIVE BOT RESPONSES
+           7. LIVE TABLE CHAT, PLAYER EMOTIONS & CRASHOUT BOT REACTIONS
            ===================================================================== */
         function textMentionsPolitics(msg) {
             const lower = (msg || '').toLowerCase();
@@ -2161,18 +2644,21 @@
         function addChatMessage(sender, text, tag = 'TABLE', isBot = false) {
             const box = document.getElementById('chatMessages');
             if (!box) return;
+            const isCrashout = isBot && (tag === 'CRASHOUT!' || /crashout|unhinged|meltd|brooo|nooo|25\+/i.test(text));
             const el = document.createElement('div');
             el.className = `rounded-2xl px-3 py-2 border ${
-                isBot
-                    ? 'bg-slate-950/90 border-slate-800 text-slate-200'
-                    : tag === 'SYSTEM'
-                        ? 'bg-amber-500/10 border-amber-400/25 text-amber-200'
-                        : 'bg-sky-500/15 border-sky-400/35 text-sky-100'
+                isCrashout
+                    ? 'bg-rose-950/65 border-rose-500/60 text-rose-100 shadow-md'
+                    : isBot
+                        ? 'bg-slate-950/90 border-slate-800 text-slate-200'
+                        : tag === 'SYSTEM'
+                            ? 'bg-amber-500/10 border-amber-400/25 text-amber-200'
+                            : 'bg-sky-500/15 border-sky-400/35 text-sky-100'
             }`;
             el.innerHTML = `
                 <div class="flex items-center justify-between gap-2 mb-0.5">
-                    <span class="font-bold text-[11px] ${isBot ? 'text-sky-300' : tag === 'SYSTEM' ? 'text-amber-300' : 'text-emerald-300'}">${sender}</span>
-                    <span class="text-[10px] text-slate-500">${tag}</span>
+                    <span class="font-bold text-[11px] ${isCrashout ? 'text-rose-300' : isBot ? 'text-sky-300' : tag === 'SYSTEM' ? 'text-amber-300' : 'text-emerald-300'}">${sender}</span>
+                    <span class="text-[10px] font-bold px-1.5 py-0.2 rounded ${isCrashout ? 'bg-rose-600/40 text-rose-200' : 'text-slate-400'}">${tag}</span>
                 </div>
                 <div class="leading-snug">${text}</div>
             `;
@@ -2195,7 +2681,10 @@
             if (!msg) return;
             input.value = '';
             SoundFX.click();
-            addChatMessage('You', msg, 'CHAT', false);
+
+            const acc = getActiveAccount();
+            const emo = getActiveEmotionObj();
+            addChatMessage(`${acc.avatar || '🦊'} ${acc.name}`, msg, emo.badge, false);
 
             if (game && game.active && game.mode.id === 'nonpartisan' && textMentionsPolitics(msg)) {
                 handlePoliticsDetectedInChat(game.players[0]);
@@ -2209,31 +2698,58 @@
             if (bots.length > 0) {
                 const b = bots[Math.floor(Math.random() * bots.length)];
                 const replies = [
-                    'Nice card play! Watch that draw pile.',
-                    'Wild Coins are super rare—hope we get a drop!',
-                    'Let us see how the leaderboard shakes out!'
+                    `Bro really said "${msg}" with ${emo.label} energy 😭`,
+                    'Hold on my circuits are overheating from this deck!!',
+                    'I am one +4 away from an absolute CRASHOUT!!'
                 ];
                 setTimeout(() => {
                     if (game && game.active) {
                         addChatMessage(b.name, replies[Math.floor(Math.random() * replies.length)], 'BOT', true);
                     }
-                }, 480);
+                }, 460);
             }
         }
 
         function triggerBotReaction(bot, eventType, extra = '') {
             if (!bot || !bot.isBot) return;
-            const lines = {
-                hitPlus: [`Whoa! ${extra} just hit me!`, `That draw stack hurts! (${extra})`],
-                knockout: [`25+ cards!! Mercy rule knocked me out!`, `Noooo! Mercy knockout!`],
-                swapSeven: [`7 Swap!! Hands just traded!`, `Whoa, a 7 swap shook up the table!`],
-                passZero: [`0 Pass!! Everyone passed hands!`, `Rotating hands on that 0!`],
-                unoShout: [`UNO!!`, `UNO!`],
-                caught: [`Caught slipping on UNO!`, `Oof, you caught me!`],
-                popFlip: [`Popped ${extra} from the Pop Pile!`, `Pop Pile hit: ${extra}!`]
+            const crashoutLines = {
+                hitPlus: [
+                    `WHAT?! ${extra}?! I AM LOSING MY MIND OVER HERE!! 🤯🔥`,
+                    `NO WAY ${extra} JUST HIT ME!! MY HAND IS A NOVEL NOW!!`,
+                    `ARE YOU KIDDING ME WITH ${extra}?! FULL CRASHOUT MODE ACTIVATED!! 💥`
+                ],
+                knockout: [
+                    `25+ CARDS?! MERCY RULE?! UNREAL!! TOTAL SYSTEM CRASHOUT!! 🚨🤯`,
+                    `NOOOOOO!! KNOCKED OUT AT 25+!! THIS GAME IS RIGGED!!`
+                ],
+                swapSeven: [
+                    `SEVEN SWAP?! YOU STOLE MY WHOLE PLAN!! I'M CRASHOUT OUT!! 🤬`,
+                    `MY HAND GOT SWAPPED!! UNHINGED!!`
+                ],
+                passZero: [
+                    `ZERO ROTATION?! WHO INVITED THIS CHAOS?! CRASHOUT!! 🌀🤯`,
+                    `EVERYBODY ROTATED AND I GOT THE WORST HAND!!`
+                ],
+                unoShout: [
+                    `UNO!! ONE CARD LEFT DON'T TOUCH ME!! 🔥`,
+                    `UNO!! TRY AND CATCH ME I DARE YOU!!`
+                ],
+                caught: [
+                    `CAUGHT ME SLIPPING?! BRB SCREAMING INTO A PILLOW!! 😭💥`,
+                    `NOOOO +2 FOR NOT SAYING UNO?! FULL CRASHOUT!!`
+                ],
+                popFlip: [
+                    `POP PILE HIT ME WITH ${extra}?! MY LUCK IS COOKED!! 🧨`,
+                    `POP CHAOS: ${extra}!! CRASHOUT!!`
+                ]
             };
-            const pool = lines[eventType] || ['Nice move!'];
-            addChatMessage(bot.name, pool[Math.floor(Math.random() * pool.length)], 'REACTION', true);
+            const pool = crashoutLines[eventType] || [`CRASHOUT MOMENT: ${extra}!! 🤯`];
+            const line = pool[Math.floor(Math.random() * pool.length)];
+            const isHighCrash = eventType !== 'unoShout';
+            addChatMessage(bot.name, line, isHighCrash ? 'CRASHOUT!' : 'UNO!', true);
+            if (isHighCrash) {
+                setStepBanner(`🤯 ${bot.name} CRASHED OUT: ${line}`);
+            }
         }
 
         /* =====================================================================
@@ -2246,6 +2762,22 @@
 
         function createDeckForMode(mode, side = 'light') {
             const deck = [];
+
+            if (mode.id === 'allwild') {
+                const wildVals = ['Wild', 'Wild +2', 'Wild Skip', 'Wild Rev', 'Wild +4'];
+                for (let i = 0; i < 64; i++) {
+                    const v = wildVals[i % wildVals.length];
+                    deck.push({
+                        color: 'wild',
+                        value: v,
+                        type: v.includes('+') ? 'wild_draw' : v.includes('Skip') ? 'action' : v.includes('Rev') ? 'action' : 'wild',
+                        drawCount: v.includes('+4') ? 4 : v.includes('+2') ? 2 : 0,
+                        stackVal: v.includes('+4') ? 4 : v.includes('+2') ? 2 : 0,
+                        points: 40
+                    });
+                }
+                return shuffleArray(deck);
+            }
 
             if (mode.id === 'flip') {
                 const colors = side === 'light'
@@ -2332,10 +2864,13 @@
             }
 
             const colors = mode.colors;
+            const maxNum = mode.id === 'dos' ? 10 : 9;
             colors.forEach(color => {
                 const zeroHasRule = mode.id === 'house';
-                deck.push({ color, value: '0', type: 'number', hasRuleIcon: zeroHasRule, points: 0 });
-                for (let n = 1; n <= 9; n++) {
+                if (mode.id !== 'dos') {
+                    deck.push({ color, value: '0', type: 'number', hasRuleIcon: zeroHasRule, points: 0 });
+                }
+                for (let n = 1; n <= maxNum; n++) {
                     const ruleIcon = mode.id === 'house' && (n === 1 || n === 3 || n === 5 || n === 7);
                     deck.push({ color, value: String(n), type: 'number', hasRuleIcon: ruleIcon, points: n });
                     deck.push({ color, value: String(n), type: 'number', hasRuleIcon: false, points: n });
@@ -2464,7 +2999,6 @@
             setTimeout(() => fly.remove(), 390);
         }
 
-        // Smooth springy flight from hand/seat straight into center Discard Pile
         async function animateCardFlyingToDiscard(card, sourceEl) {
             const discardEl = document.getElementById('discardPileSlot');
             const layer = document.getElementById('dealAnimLayer');
@@ -2493,6 +3027,55 @@
             justLandedDiscard = true;
         }
 
+        function triggerModeSpecialAction() {
+            if (!game || !game.active || game.busy) return;
+            const mId = game.mode.id;
+            const player = game.players[0];
+            if (player.eliminated) return;
+
+            if (mId === 'spin') {
+                const outcomes = [
+                    () => {
+                        game.direction *= -1;
+                        addChatMessage('UNO Spin', '🎡 Spin landed on REVERSE ORBIT! Direction flipped!', 'SPIN', false);
+                    },
+                    () => {
+                        const bots = game.players.filter(p => p.isBot && !p.eliminated);
+                        if (bots.length) {
+                            const victim = bots[Math.floor(Math.random() * bots.length)];
+                            victim.hand.push(...drawFromUnoDeck(2));
+                            triggerBotReaction(victim, 'hitPlus', 'Spin +2');
+                        }
+                    },
+                    () => {
+                        const nextCol = game.mode.colors[Math.floor(Math.random() * game.mode.colors.length)];
+                        game.activeColor = nextCol;
+                        addChatMessage('UNO Spin', `🎡 Spin forced color to ${nextCol.toUpperCase()}!`, 'SPIN', false);
+                    }
+                ];
+                outcomes[Math.floor(Math.random() * outcomes.length)]();
+                SoundFX.popFlip();
+                renderGameUI();
+            } else if (mId === 'dare') {
+                const bots = game.players.filter(p => p.isBot && !p.eliminated);
+                if (bots.length) {
+                    const target = bots[Math.floor(Math.random() * bots.length)];
+                    target.hand.push(...drawFromUnoDeck(3));
+                    triggerBotReaction(target, 'hitPlus', 'DARE REFUSAL +3');
+                }
+                renderGameUI();
+            } else if (mId === 'liars') {
+                const bots = game.players.filter(p => p.isBot && !p.eliminated);
+                if (bots.length) {
+                    const liar = bots[Math.floor(Math.random() * bots.length)];
+                    liar.hand.push(...drawFromUnoDeck(2));
+                    addChatMessage("Liar's UNO", `🎭 ${getActiveAccount().name} called BLUFF on ${liar.name}! ${liar.name} draws 2!`, 'BLUFF CAUGHT', false);
+                    triggerBotReaction(liar, 'hitPlus', 'LIAR BLUFF +2');
+                }
+                renderGameUI();
+            }
+        }
+
         async function startMatch() {
             document.getElementById('roundEndModal').classList.add('hidden');
             lastManualDrawnCard = null;
@@ -2503,14 +3086,17 @@
             }
 
             const mode = getActiveMode();
-            const activeBotNames = BOT_ROSTER_NAMES.slice(0, appState.botCount);
+            const acc = getActiveAccount();
+            currentMatchBotNames = generateRandomBotNames(9);
+            const activeBotNames = currentMatchBotNames.slice(0, appState.botCount);
 
-            const prevScores = (game && game.scores) ? game.scores : { You: 0 };
+            const prevScores = (game && game.scores) ? game.scores : { [acc.name]: 0 };
+            if (prevScores[acc.name] === undefined) prevScores[acc.name] = 0;
             activeBotNames.forEach(bn => { if (prevScores[bn] === undefined) prevScores[bn] = 0; });
 
             const players = [{
                 id: 'player',
-                name: 'You',
+                name: acc.name,
                 isBot: false,
                 hand: [],
                 power: 1,
@@ -2561,8 +3147,16 @@
             };
 
             switchScreen('game');
+            refreshEmotionUI();
             document.getElementById('chatMessages').innerHTML = '';
-            addChatMessage('Multiverse Dealer', `Room ${appState.roomCode} • ${mode.name} (${mode.difficultyLabel} coins • Infinite Deck)!`, 'SYSTEM', false);
+            addChatMessage('Multiverse Dealer', `Room ${appState.roomCode} • ${mode.name} (${mode.difficultyLabel} coins • Infinite Deck) • Playing as ${acc.avatar || '🦊'} ${acc.name}!`, 'SYSTEM', false);
+
+            const specialBtn = document.getElementById('modeSpecialActionBtn');
+            const hasSpecial = ['spin', 'dare', 'liars'].includes(mode.id);
+            specialBtn.classList.toggle('hidden', !hasSpecial);
+            if (hasSpecial) {
+                specialBtn.textContent = mode.id === 'spin' ? '🎡 Spin Wheel' : mode.id === 'dare' ? '🔥 Dare Target (+3)' : '🎭 Call Bluff';
+            }
 
             const popWrap = document.getElementById('popPileWrapper');
             popWrap.classList.toggle('hidden', mode.id !== 'pop');
@@ -2669,7 +3263,7 @@
                     game.knockoutsThisRound++;
                     knockedAny = true;
                     SoundFX.catchPenalty();
-                    addChatMessage('MERCY RULE', `${p.name} hit 25+ cards and is knocked out!`, 'KNOCKOUT', false);
+                    addChatMessage('MERCY RULE', `${p.name} hit 25+ cards and is knocked out! Hand set aside until reshuffle.`, 'KNOCKOUT', false);
                     if (p.isBot) triggerBotReaction(p, 'knockout');
                 }
             }
@@ -2730,6 +3324,7 @@
 
         function canPlayCard(card) {
             if (!game || !game.active || game.busy || game.dealing) return false;
+            if (game.mode.id === 'allwild') return true;
             if (game.mode.id === 'nomercy' && game.pendingStackTotal > 0) {
                 return isDrawStackCard(card) && card.stackVal >= game.pendingStackMinVal;
             }
@@ -3445,7 +4040,7 @@
             if (player.hand.length <= 2) {
                 player.calledUno = true;
                 SoundFX.shoutUno();
-                addChatMessage('You', 'UNO!!', 'UNO!', false);
+                addChatMessage(player.name, 'UNO!!', 'UNO!', false);
                 setStatus('UNO!', 'UNO!');
                 renderGameUI();
             } else {
@@ -3767,7 +4362,6 @@
             });
         }
 
-        // Round end with difficulty-boosted coins, rare Wild Coin drops, and LAST-TO-FIRST Leaderboard
         function finishRound(winner) {
             game.active = false;
             game.busy = false;
@@ -3803,7 +4397,6 @@
             saveState();
             applyCosmeticsToPage();
 
-            // Rank 1st -> Nth, then reverse to display LAST PLACE -> FIRST PLACE
             const rankedFirstToLast = [...game.players].sort((a, b) => {
                 if (a.id === winner.id) return -1;
                 if (b.id === winner.id) return 1;
@@ -3841,7 +4434,6 @@
             switchScreen('menu');
         }
 
-        // High-contrast colored Skip, Reverse & OG + rectangles inside white oval
         function renderCardCenterArtwork(card) {
             const val = card.value;
             const plusMatch = val.match(/\+(\d+)/);
@@ -3864,13 +4456,13 @@
                 return `<div class="og-plus-cluster">${rects}</div>`;
             }
 
-            if (val === 'Skip' || val === 'Flex Skip') {
+            if (val === 'Skip' || val === 'Flex Skip' || val === 'Wild Skip') {
                 return `<svg viewBox="0 0 36 36" class="oval-action-svg" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round"><circle cx="18" cy="18" r="12"/><line x1="9.5" y1="9.5" x2="26.5" y2="26.5"/></svg>`;
             }
-            if (val === 'Reverse' || val === 'Flex Rev') {
+            if (val === 'Reverse' || val === 'Flex Rev' || val === 'Wild Rev') {
                 return `<svg viewBox="0 0 36 36" class="oval-action-svg" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13h18l-4.5-4.5"/><path d="M28 23H10l4.5 4.5"/></svg>`;
             }
-            if (val === 'Wild') {
+            if (val.includes('Wild')) {
                 return `<span class="w-7 h-7 rounded-full border-2 border-slate-900 shadow-inner" style="background:conic-gradient(#ef4444 0 90deg,#3b82f6 90deg 180deg,#22c55e 180deg 270deg,#facc15 270deg 360deg)"></span>`;
             }
 
@@ -3988,7 +4580,11 @@
             if (!game) return;
             const current = game.players[game.turnIndex];
             const player = game.players[0];
+            const acc = getActiveAccount();
             const isPlayerTurn = game.active && !game.dealing && !game.busy && game.turnIndex === 0 && !player.eliminated;
+
+            document.getElementById('playerAvatarEmoji').textContent = acc.avatar || '🦊';
+            document.getElementById('playerHudName').textContent = player.name;
 
             const arenaEl = document.getElementById('gameArena');
             arenaEl.classList.toggle('flip-dark-arena', game.mode.id === 'flip' && game.side === 'dark');
@@ -4034,7 +4630,7 @@
             stackPill.textContent = `STACK: +${game.pendingStackTotal}`;
 
             if (appState.scoringEnabled) {
-                document.getElementById('scoreGoalPill').textContent = `Pts: ${game.scores['You'] || 0}/${game.mode.goalPoints}`;
+                document.getElementById('scoreGoalPill').textContent = `Pts: ${game.scores[player.name] || 0}/${game.mode.goalPoints}`;
             }
 
             renderBotsPerimeter(game.players.filter(p => p.isBot), current);
@@ -4081,6 +4677,7 @@
            9. BOOTSTRAP
            ===================================================================== */
         window.addEventListener('DOMContentLoaded', () => {
+            initEmotionDropdown();
             init3DBoxInteraction();
             refreshAllHeaders();
             renderModesGrid();
